@@ -13,24 +13,40 @@ app.get('/departments/:dept/courses', (req, res) => {
     if (minCredits && maxCredits && parseInt(minCredits) > parseInt(maxCredits)) {
     return res.status(400).json({ error: "Minimum credits cannot be greater than maximum credits" });
 }
-
-let results = courses.filter(course => course.department.toUpperCase() === dept.toUpperCase());
+let results = courses.filter(
+     course => course.department.toUpperCase() === dept.toUpperCase()
+);
 
 if (level) {
-    results = results.filter(course => course.level === level);
-}
-if (minCredits) {
-    results = results.filter(course => course.credits >= parseInt(minCredits));
-}
+  results = results.filter(
+     course => course.level === level
+ ); }
+
+ if (minCredits) {
+  results = results.filter(
+    course => course.credits >= parseInt(minCredits)
+     );
+        }
+
 if (maxCredits) {
-    results = results.filter(course => course.credits <= parseInt(maxCredits));
-}
-if (semester) {
-    results = results.filter(course => course.semester === semester);
-}
+     results = results.filter(
+      course => course.credits <= parseInt(maxCredits)
+   );
+    }
+
+ if (semester) {
+  results = results.filter(
+   course => course.semester === semester
+    );
+        }
+
 if (instructor) {
-    results = results.filter(course => course.instructor === instructor);
-}
+    results = results.filter(
+    course =>
+    course.instructor.toLowerCase().includes(instructor.toLowerCase())
+            );
+        }
+
 
 if (results.length === 0) {
     return res.status(404).json({ error: "No courses found matching" });
